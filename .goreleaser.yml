@@ -1,5 +1,4 @@
 version: 2
-
 project_name: pgread
 
 before:
@@ -7,42 +6,44 @@ before:
     - go mod tidy
 
 builds:
-  - main: .
-    binary: pgread
+  - id: pgread
+    main: .
+    binary: "pgread"
     env:
       - CGO_ENABLED=0
     goos:
       - linux
-      - darwin
       - windows
+      - darwin
+      - freebsd
+      - openbsd
+      - netbsd
     goarch:
       - amd64
       - arm64
+      - 386
+    flags:
+      - -trimpath
     ldflags:
-      - -s -w
-      - -X github.com/Chocapikk/pgread/pgdump.Version={{.Version}}
+      - "-s -w -X github.com/Chocapikk/pgread/pgdump.Version=v{{ .Version }}"
 
 archives:
-  - formats:
-      - tar.gz
-    format_overrides:
-      - goos: windows
-        formats:
-          - zip
-    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+  - id: custom
+    formats: binary
+    name_template: "{{ .ProjectName }}_v{{ .Version }}_{{ .Os }}_{{ .Arch }}"
 
 checksum:
-  name_template: 'checksums.txt'
+  name_template: "checksums.txt"
 
 changelog:
   sort: asc
   filters:
     exclude:
-      - '^docs:'
-      - '^test:'
-      - '^ci:'
+      - "^Docs:"
+      - "^Test:"
 
 release:
+  name_template: "pgread v{{ .Version }}"
   github:
     owner: Chocapikk
     name: pgread

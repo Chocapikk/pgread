@@ -12,3 +12,6 @@ pgdump-offline-linux
 # Test data
 /tmp/
 coverage.out
+
+# GoReleaser output
+dist/

@@ -1,16 +1,16 @@
 .PHONY: build test clean snapshot release
 
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
-LDFLAGS := -ldflags "-s -w -X github.com/Chocapikk/pgdump-offline/pgdump.Version=$(VERSION)"
+LDFLAGS := -trimpath -ldflags "-s -w -X github.com/Chocapikk/pgread/pgdump.Version=$(VERSION)"
 
 build:
-	go build $(LDFLAGS) -o pgdump-offline .
+	CGO_ENABLED=0 go build $(LDFLAGS) -o pgread .
 
 test:
 	go test -v ./...
 
 clean:
-	rm -rf pgdump-offline dist/
+	rm -rf pgread dist/
 
 snapshot:
 	goreleaser build --snapshot --clean

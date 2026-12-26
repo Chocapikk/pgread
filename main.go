@@ -69,7 +69,7 @@ func main() {
 	pgdump.DebugTable = tableFilter
 
 	if showVersion {
-		fmt.Printf("pgdump-offline %s\n", pgdump.Version)
+		fmt.Printf("pgread %s\n", buildVersion())
 		return
 	}
 
@@ -122,7 +122,7 @@ func main() {
 			fmt.Fprintln(os.Stderr, "Error: PostgreSQL data directory not found")
 			fmt.Fprintln(os.Stderr, "")
 			fmt.Fprintln(os.Stderr, "Specify path manually:")
-			fmt.Fprintln(os.Stderr, "  pgdump-offline -d /var/lib/postgresql/data/")
+			fmt.Fprintln(os.Stderr, "  pgread -d /var/lib/postgresql/data/")
 			fmt.Fprintln(os.Stderr, "")
 			fmt.Fprintln(os.Stderr, "Or set PGDATA environment variable")
 			os.Exit(1)

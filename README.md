@@ -22,8 +22,17 @@ Leak these 3 files → discover entire schema → dump any table.
 
 ## Install
 
+Download a binary for your platform from the [releases](https://github.com/Chocapikk/pgread/releases), or install from source:
+
 ```bash
 go install github.com/Chocapikk/pgread@latest
+```
+
+To build a specific version, for example in a distribution package:
+
+```bash
+git clone --branch v0.1.0 https://github.com/Chocapikk/pgread && cd pgread
+CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X github.com/Chocapikk/pgread/pgdump.Version=v0.1.0" -o pgread .
 ```
 
 ## CLI

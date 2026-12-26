@@ -39,8 +39,7 @@ changelog:
   sort: asc
   filters:
     exclude:
-      - "^Docs:"
-      - "^Test:"
+      - "(?i)^(docs|test|ci|chore|debug)(\\(.+\\))?:"
 
 release:
   name_template: "pgread v{{ .Version }}"
